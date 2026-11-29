@@ -1,3 +1,7 @@
+# Problem link - https://www.geeksforgeeks.org/problems/triplet-sum-in-array-1587115621/1
+# Solution - https://www.youtube.com/watch?v=DhFh8Kw7ymk
+
+
 class MergeSort:
     @staticmethod
     def sort(arr):
@@ -42,6 +46,9 @@ class MergeSort:
 class Solution:
     @staticmethod
     def get_triplet_sum(arr, target):
+        """
+            Time complexity is O(n*log(n) + n^2) and space complexity is O(1).
+        """
         MergeSort.sort(arr)
         n = len(arr)
         result = []
