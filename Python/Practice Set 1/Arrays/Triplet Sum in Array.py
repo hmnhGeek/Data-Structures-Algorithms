@@ -38,3 +38,38 @@ class MergeSort:
 
         return merged
 
+
+class Solution:
+    @staticmethod
+    def get_triplet_sum(arr, target):
+        MergeSort.sort(arr)
+        n = len(arr)
+        result = []
+        for i in range(n - 2):
+            if i > 0 and arr[i - 1] == arr[i]:
+                continue
+            j, k = i + 1, n - 1
+            while j < k:
+                _sum = arr[i] + arr[j] + arr[k]
+                if _sum == target:
+                    result.append((arr[i], arr[j], arr[k]))
+                    j += 1
+                    k -= 1
+                    while j < k and arr[j - 1] == arr[j]:
+                        j += 1
+                    while j < k and arr[k + 1] == arr[k]:
+                        k -= 1
+                elif _sum > target:
+                    k -= 1
+                else:
+                    j += 1
+        return result
+
+
+print(Solution.get_triplet_sum([1, 4, 45, 6, 10, 8], 13))
+print(Solution.get_triplet_sum([1, 2, 4, 3, 6, 7], 10))
+print(Solution.get_triplet_sum([40, 20, 10, 3, 6, 7], 24))
+print(Solution.get_triplet_sum([-1, 0, 1, 2, -1, -4], 0))
+print(Solution.get_triplet_sum([0, 1, 1], 0))
+print(Solution.get_triplet_sum([0, 0, 0], 0))
+print(Solution.get_triplet_sum([-2, -2, -2, -1, -1, -1, 0, 0, 0, 2, 2, 2, 2], 0))
