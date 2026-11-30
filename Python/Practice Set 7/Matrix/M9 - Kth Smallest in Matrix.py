@@ -76,3 +76,47 @@ class HeapElement:
     def __gt__(self, other):
         return self.data > other.data
 
+
+class Solution:
+    @staticmethod
+    def get_kth_smallest(mtx, k):
+        if k <= 0:
+            return
+        pq = MinHeap()
+        Solution._init_min_heap(mtx, pq)
+        counter = k
+        while not pq.is_empty():
+            element = pq.pop()
+            data, i, j = element.data, element.i, element.j
+            counter -= 1
+            if counter == 0:
+                return data
+            if 0 <= j + 1 < len(mtx[0]):
+                pq.insert(HeapElement(mtx[i][j + 1], i, j + 1))
+        return -1
+
+    @staticmethod
+    def _init_min_heap(mtx, pq):
+        n, m = len(mtx), len(mtx[0])
+        for i in range(n):
+            pq.insert(HeapElement(mtx[i][0], i, 0))
+
+
+print(
+    Solution.get_kth_smallest(
+        [[16, 28, 60, 64],
+         [22, 41, 63, 91],
+         [27, 50, 87, 93],
+         [36, 78, 87, 94]],
+        3
+    )
+)
+
+print(
+    Solution.get_kth_smallest(
+        [[10, 20, 30, 40],
+         [15, 25, 35, 45],
+         [24, 29, 37, 48],
+         [32, 33, 39, 50]], 7
+    )
+)
