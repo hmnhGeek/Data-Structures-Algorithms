@@ -1,3 +1,6 @@
+# Problem link - https://www.geeksforgeeks.org/problems/kth-element-in-matrix/1
+
+
 class MinHeap:
     def __init__(self):
         self.heap = []
@@ -80,6 +83,9 @@ class HeapElement:
 class Solution:
     @staticmethod
     def get_kth_smallest(mtx, k):
+        """
+            Overall time complexity is O({n + k} * log(n)) time and overall space complexity is O(n).
+        """
         if k <= 0:
             return
         pq = MinHeap()
