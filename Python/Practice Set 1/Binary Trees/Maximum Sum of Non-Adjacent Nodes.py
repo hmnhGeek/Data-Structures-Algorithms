@@ -1,3 +1,6 @@
+# Problem link - https://www.geeksforgeeks.org/dsa/maximum-sum-nodes-binary-tree-no-two-adjacent/
+
+
 class Node:
     def __init__(self, data):
         self.data = data
@@ -8,6 +11,9 @@ def recursive():
     class Solution:
         @staticmethod
         def get_max_non_adj_sum(root: Node) -> int:
+            """
+                Time complexity is exponential and space complexity is O(h).
+            """
             incl_root = Solution._solve(root, True)
             excl_root = Solution._solve(root, False)
             return max(incl_root, excl_root)
@@ -125,6 +131,9 @@ def memoized():
     class Solution:
         @staticmethod
         def get_max_non_adj_sum(root: Node) -> int:
+            """
+                Time complexity is O(n) and space complexity is O(n).
+            """
             dp = {root: {True: None, False: None}}
             incl_root = Solution._solve(root, True, dp)
             excl_root = Solution._solve(root, False, dp)
