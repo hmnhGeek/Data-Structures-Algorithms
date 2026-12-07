@@ -1,3 +1,6 @@
+# Problem link - https://www.geeksforgeeks.org/dsa/find-median-bst-time-o1-space/
+
+
 class Node:
     def __init__(self, data):
         self.data = data
@@ -152,11 +155,18 @@ class Solution:
 
     @staticmethod
     def get_median(bst: BinarySearchTree):
+        """
+            Time complexity is O(n) and space complexity is O(log(n)).
+        """
+
         n = [0]
+        # This will take O(n) time and O(log(n)) space.
         Solution._get_num_nodes_in_bst(bst.root, n)
         n = n[0]
         counter = [0]
         median_terms = []
+
+        # This will take O(n/2) time and O(log(n)) space.
         if n % 2 == 1:
             Solution._get_nodes_at_idx(bst.root, [n // 2], counter, median_terms)
             return median_terms[0]
