@@ -6,9 +6,11 @@ class Node:
 
 
 class BinarySearchTree:
-    def __init__(self):
+    def __init__(self, *args):
         self.root = None
         self.diameter = 0
+        for i in args:
+            self.insert(i)
 
     def recalc_augmentation(self, parent):
         self.diameter = 0
@@ -128,4 +130,14 @@ class BinarySearchTree:
 
     def delete(self, x):
         self._delete(self._get_node(self.root, x))
+
+    def _show(self, start):
+        if start:
+            self._show(start.left)
+            print(f"Data = {start.data}{' (root)' if start == self.root else ''}, size = {start.size}, height = {start.height}, diameter = {start.diameter}")
+            self._show(start.right)
+
+    def show(self):
+        self._show(self.root)
+        print()
 
