@@ -92,3 +92,40 @@ class BinarySearchTree:
                 return
         return parent
 
+    def _delete(self, node):
+        if node is None:
+            return
+        if node.left is None and node.right is None:
+            parent = node.parent
+            if parent is not None:
+                if parent.left == node:
+                    parent.left = None
+                else:
+                    parent.right = None
+            else:
+                self.root = None
+                self.diameter = 0
+            self.recalc_augmentation(parent)
+            return
+        if node.right is not None:
+            successor = self.get_successor(node)
+            successor.data, node.data = node.data, successor.data
+            self._delete(successor)
+            return
+        predecessor = self.get_predecessor(node)
+        predecessor.data, node.data = node.data, predecessor.data
+        self._delete(predecessor)
+        return
+
+    def _get_node(self, start, x):
+        if start is None or x is None:
+            return
+        if start.data == x:
+            return start
+        if x > start.data:
+            return self._get_node(start.right, x)
+        return self._get_node(start.left, x)
+
+    def delete(self, x):
+        self._delete(self._get_node(self.root, x))
+
