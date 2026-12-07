@@ -141,3 +141,55 @@ class BinarySearchTree:
         self._show(self.root)
         print()
 
+
+class Solution:
+    @staticmethod
+    def _get_num_nodes_in_bst(root, n):
+        if root is not None:
+            Solution._get_num_nodes_in_bst(root.left, n)
+            n[0] += 1
+            Solution._get_num_nodes_in_bst(root.right, n)
+
+    @staticmethod
+    def get_median(bst: BinarySearchTree):
+        n = [0]
+        Solution._get_num_nodes_in_bst(bst.root, n)
+        n = n[0]
+        counter = [0]
+        median_terms = []
+        if n % 2 == 1:
+            Solution._get_nodes_at_idx(bst.root, [n // 2], counter, median_terms)
+            return median_terms[0]
+        else:
+            Solution._get_nodes_at_idx(bst.root, [(n // 2) - 1, n // 2], counter, median_terms)
+            return (median_terms[0] + median_terms[1])/2
+
+    @staticmethod
+    def _get_nodes_at_idx(root, req, counter, median_terms):
+        if root:
+            Solution._get_nodes_at_idx(root.left, req, counter, median_terms)
+            if counter[0] in req:
+                median_terms.append(root.data)
+            counter[0] += 1
+            Solution._get_nodes_at_idx(root.right, req, counter, median_terms)
+
+
+t = BinarySearchTree()
+for i in [6, 3, 8, 1, 4, 7, 9]:
+    t.insert(i)
+print(Solution.get_median(t))
+
+t = BinarySearchTree()
+for i in [20, 8, 22, 4, 12, 10, 14]:
+    t.insert(i)
+print(Solution.get_median(t))
+
+t = BinarySearchTree()
+for i in [1, 2, 3, 4, 5]:
+    t.insert(i)
+print(Solution.get_median(t))
+
+t = BinarySearchTree()
+for i in [1, 2, 3, 4, 5, 6]:
+    t.insert(i)
+print(Solution.get_median(t))
