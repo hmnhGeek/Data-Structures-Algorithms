@@ -1,3 +1,6 @@
+# Problem link - https://www.geeksforgeeks.org/problems/merge-k-sorted-linked-lists/1
+
+
 class Node:
     def __init__(self, data):
         self.data = data
@@ -110,6 +113,9 @@ class MinHeap:
 class Solution:
     @staticmethod
     def merge_k_sorted_linked_lists(linked_lists: LinkedList) -> LinkedList:
+        """
+            Time complexity is O({n + k} * log(k)) and space complexity is O(k).
+        """
         dummy = Node(None)
         temp = dummy
         pq = MinHeap()
