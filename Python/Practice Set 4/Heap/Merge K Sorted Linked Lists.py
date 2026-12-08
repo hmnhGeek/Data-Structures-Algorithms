@@ -3,6 +3,12 @@ class Node:
         self.data = data
         self.next = None
 
+    def __lt__(self, other):
+        return self.data < other.data
+
+    def __gt__(self, other):
+        return self.data > other.data
+
 
 class LinkedList:
     def __init__(self, *args):
@@ -100,3 +106,64 @@ class MinHeap:
         self.min_heapify_down(0)
         return item
 
+
+class Solution:
+    @staticmethod
+    def merge_k_sorted_linked_lists(linked_lists: LinkedList) -> LinkedList:
+        dummy = Node(None)
+        temp = dummy
+        pq = MinHeap()
+        Solution._init_heap(linked_lists, pq)
+        length = 0
+        while not pq.is_empty():
+            node = pq.pop()
+            length += 1
+            next_node = node.next
+            temp.next = node
+            temp = node
+            node.next = None
+            if next_node is not None:
+                pq.insert(next_node)
+        result = LinkedList()
+        result.head = dummy.next
+        result.tail = temp
+        result.length = length
+        return result
+
+    @staticmethod
+    def _init_heap(linked_lists, pq):
+        curr = linked_lists.head
+        while curr is not None:
+            pq.insert(curr.data.head)
+            curr = curr.next
+
+
+# Example 1
+l1 = LinkedList(1, 2, 3)
+l2 = LinkedList(4, 5)
+l3 = LinkedList(5, 6)
+l4 = LinkedList(7, 8)
+
+linked_lists = LinkedList(l1, l2, l3, l4)
+merged = Solution.merge_k_sorted_linked_lists(linked_lists)
+print(merged)
+
+
+# Example 2
+l1 = LinkedList(1, 3)
+l2 = LinkedList(4, 5, 6)
+l3 = LinkedList(8)
+
+linked_lists = LinkedList(l1, l2, l3)
+merged = Solution.merge_k_sorted_linked_lists(linked_lists)
+print(merged)
+
+
+# Example 3
+l1 = LinkedList(1, 3, 7)
+l2 = LinkedList(2, 4, 8)
+l3 = LinkedList(9)
+
+linked_lists = LinkedList(l1, l2, l3)
+merged = Solution.merge_k_sorted_linked_lists(linked_lists)
+print(merged)
