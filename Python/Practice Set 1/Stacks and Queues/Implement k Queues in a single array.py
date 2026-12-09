@@ -1,3 +1,6 @@
+# Problem link - https://www.geeksforgeeks.org/dsa/efficiently-implement-k-queues-single-array/
+
+
 class KQueues:
     def __init__(self, k, n):
         self.num_queues = k
