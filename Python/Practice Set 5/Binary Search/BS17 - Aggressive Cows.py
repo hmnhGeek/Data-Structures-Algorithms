@@ -1,3 +1,7 @@
+# Problem link - https://www.geeksforgeeks.org/problems/aggressive-cows/0
+# Solution - https://www.youtube.com/watch?v=R_Mfw4ew-Vo&list=PLgUwDviBIf0pMFMWuuvDNMAkoQFi-h0ZF&index=18
+
+
 class QuickSort:
     @staticmethod
     def sort(arr):
