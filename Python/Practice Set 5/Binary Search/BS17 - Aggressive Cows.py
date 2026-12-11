@@ -26,3 +26,38 @@ class QuickSort:
         arr[j], arr[low] = arr[low], arr[j]
         return j
 
+
+class Solution:
+    @staticmethod
+    def aggressive_cows(arr, cows):
+        if cows <= 0:
+            return
+        QuickSort.sort(arr)
+        low, high = 0, max(arr)
+        while low <= high:
+            mid = int(low + (high - low)/2)
+            cows_placed = Solution._is_possible(arr, mid)
+            if cows_placed < cows:
+                high = mid - 1
+            else:
+                low = mid + 1
+        return high
+
+    @staticmethod
+    def _is_possible(arr, mid):
+        placed = 1
+        last_idx_placed_at = 0
+        for i in range(1, len(arr)):
+            if arr[i] - arr[last_idx_placed_at] >= mid:
+                placed += 1
+                last_idx_placed_at = i
+        return placed
+
+
+print(Solution.aggressive_cows([0, 3, 4, 7, 9, 10], 4))
+print(Solution.aggressive_cows([1, 2, 3], 2))
+print(Solution.aggressive_cows([4, 2, 1, 3, 6], 2))
+print(Solution.aggressive_cows([1, 2, 4, 8, 9], 3))
+print(Solution.aggressive_cows([10, 1, 2, 7, 5], 3))
+print(Solution.aggressive_cows([2, 12, 11, 3, 26, 7], 5))
+print(Solution.aggressive_cows([6, 7,  9, 11, 13, 15], 4))
