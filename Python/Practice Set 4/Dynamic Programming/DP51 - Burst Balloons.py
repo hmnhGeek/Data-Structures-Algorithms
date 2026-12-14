@@ -56,7 +56,37 @@ def memoized():
     print(burst_balloons([1, 5]))
 
 
+def tabulation():
+    """
+        Time complexity is O(n^3) and space complexity is O(n^2).
+    """
+    def burst_balloons(arr):
+        n = len(arr)
+        balloons = [1] + arr + [1]
+        dp = {i: {j: 0 for j in range(n + 2)} for i in range(n + 2)}
+        for i in range(n, 0, -1):
+            for j in range(1, n + 1):
+                if i > j:
+                    continue
+                max_coins = 0
+                for k in range(i, j + 1):
+                    coins = (balloons[i - 1] * balloons[k] * balloons[j + 1]) + dp[i][k - 1] + dp[k + 1][j]
+                    max_coins = max(max_coins, coins)
+                dp[i][j] = max_coins
+        return dp[1][n]
+
+    print(burst_balloons([3, 1, 5, 8]))
+    print(burst_balloons([7, 1, 8]))
+    print(burst_balloons([9, 1]))
+    print(burst_balloons([1, 2, 3, 4, 5]))
+    print(burst_balloons([1, 5, 2, 8]))
+    print(burst_balloons([5, 10]))
+    print(burst_balloons([1, 5]))
+
+
 recursive()
 print()
 memoized()
+print()
+tabulation()
 print()
