@@ -1,0 +1,25 @@
+def recursive():
+    def burst_balloons(arr):
+        n = len(arr)
+        balloons = [1] + arr + [1]
+        return solve(balloons, 1, n)
+
+    def solve(arr, i, j):
+        if i > j:
+            return 0
+        max_coins = 0
+        for k in range(i, j + 1):
+            coins = (arr[i - 1] * arr[k] * arr[j + 1]) + solve(arr, i, k - 1) + solve(arr, k + 1, j)
+            max_coins = max(max_coins, coins)
+        return max_coins
+
+    print(burst_balloons([3, 1, 5, 8]))
+    print(burst_balloons([7, 1, 8]))
+    print(burst_balloons([9, 1]))
+    print(burst_balloons([1, 2, 3, 4, 5]))
+    print(burst_balloons([1, 5, 2, 8]))
+    print(burst_balloons([5, 10]))
+    print(burst_balloons([1, 5]))
+
+
+recursive()
