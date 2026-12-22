@@ -1,3 +1,6 @@
+// Problem link - https://www.spoj.com/problems/EKO/
+
+
 package SearchingAndSorting.Problem26;
 
 import java.util.Arrays;
@@ -11,6 +14,9 @@ public class Solution {
     }
 
     public static Integer getMaxHeight(List<Integer> arr, Integer woodAmt) {
+        /*
+            Time complexity is O(n * log(max)) and space complexity is O(1).
+         */
         if (woodAmt < 0) return null;
         int low = 0;
         int high = Collections.max(arr);
