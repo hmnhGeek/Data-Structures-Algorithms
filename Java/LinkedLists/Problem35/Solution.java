@@ -1,3 +1,6 @@
+// Problem link - https://www.geeksforgeeks.org/problems/nth-node-from-end-of-linked-list/1
+
+
 package LinkedLists.Problem35;
 
 public class Solution {
@@ -12,6 +15,9 @@ public class Solution {
     }
 
     public static Integer getKthFromEnd(LinkedList<Integer> linkedList, Integer k) {
+        /*
+            Time complexity is O(n) and space complexity is O(1).
+         */
         int n = linkedList.length;
         if (k > n) return null;
         int i = n - k + 1;
