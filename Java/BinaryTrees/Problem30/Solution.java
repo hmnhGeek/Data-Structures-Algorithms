@@ -1,3 +1,7 @@
+// Problem link - https://www.geeksforgeeks.org/dsa/print-k-sum-paths-binary-tree/
+// Solution - https://www.youtube.com/watch?v=_Ng486jJu80
+
+
 package BinaryTrees.Problem30;
 
 
@@ -17,6 +21,9 @@ class Node {
 
 public class Solution {
     public static void printKSumPaths(Node root, Integer k) {
+        /*
+            Time complexity is O(n^2) and space complexity is O(n).
+         */
         List<Integer> paths = new ArrayList<>();
         solve(root, paths, k);
     }
