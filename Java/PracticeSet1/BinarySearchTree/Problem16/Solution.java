@@ -5,9 +5,18 @@ import java.util.List;
 
 public class Solution {
     public static void main(String[] args) {
+        // Example 1
         test(5, 45, 10, 5, 50, 1, 40, 100);
         test(10, 100, 10, 5, 50, 1, 40, 100);
+
+        // Example 2
         test(23, 95, 1, 2, 3);
+
+        // Example 3
+        test(7, 15, 10, 5, 15, 3, 7, 18);
+
+        // Example 4
+        test(6, 10, 10, 5, 15, 3, 7, 13, 18, 1, 6);
     }
 
     public static void test(int low, int high, Integer...args) {
