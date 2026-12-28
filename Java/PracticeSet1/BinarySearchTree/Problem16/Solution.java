@@ -1,0 +1,34 @@
+package PracticeSet1.BinarySearchTree.Problem16;
+
+import java.util.Arrays;
+import java.util.List;
+
+public class Solution {
+    public static void main(String[] args) {
+        test(5, 45, 10, 5, 50, 1, 40, 100);
+        test(10, 100, 10, 5, 50, 1, 40, 100);
+        test(23, 95, 1, 2, 3);
+    }
+
+    public static void test(int low, int high, Integer...args) {
+        BinarySearchTree<Integer> bst = new BinarySearchTree<>(args);
+        System.out.println(getCountOfNodesInRange(bst, low, high));
+    }
+
+    public static Integer getCountOfNodesInRange(BinarySearchTree<Integer> bst, int low, int high) {
+        if (bst.root == null) return null;
+        List<Integer> count = Arrays.asList(0);
+        solve(bst.root, low, high, count);
+        return count.getFirst();
+    }
+
+    private static void solve(Node<Integer> root, int low, int high, List<Integer> count) {
+        if (root == null) return;
+        if (low > high) return;
+        if (root.data >= low && root.data <= high) {
+            count.set(0, count.getFirst() + 1);
+        }
+        solve(root.left, low, Math.min(root.data, high), count);
+        solve(root.right, Math.max(root.data, low), high, count);
+    }
+}

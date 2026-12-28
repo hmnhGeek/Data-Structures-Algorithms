@@ -18,9 +18,10 @@ public class BinarySearchTree<T extends Comparable<T>> {
     public Node<T> root;
     public Integer diameter;
 
-    public BinarySearchTree() {
+    public BinarySearchTree(T...args) {
         this.root = null;
         this.diameter = 0;
+        for (T x : args) insert(x);
     }
 
     private void recalcAugmentation(Node<T> parent) {
