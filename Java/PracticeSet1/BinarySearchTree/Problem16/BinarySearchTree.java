@@ -75,4 +75,50 @@ public class BinarySearchTree<T extends Comparable<T>> {
         recalcAugmentation(start);
         return;
     }
+
+    private Node<T> getLeftmostNode(Node<T> node) {
+        if (node == null) return null;
+        while (node.left != null) {
+            node = node.left;
+        }
+        return node;
+    }
+
+    private Node<T> getRightmostNode(Node<T> node) {
+        if (node == null) return null;
+        while (node.right != null) {
+            node = node.right;
+        }
+        return node;
+    }
+
+    private Node<T> getSuccessor(Node<T> node) {
+        if (node == null) return null;
+        if (node.right != null) {
+            return getLeftmostNode(node.right);
+        }
+        Node<T> parent = node.parent;
+        if (parent == null) return null;
+        while (parent.left != node) {
+            node = node.parent;
+            parent = parent.parent;
+            if (parent == null) return null;
+        }
+        return parent;
+    }
+
+    private Node<T> getPredecessor(Node<T> node) {
+        if (node == null) return null;
+        if (node.left != null) {
+            return getRightmostNode(node.left);
+        }
+        Node<T> parent = node.parent;
+        if (parent == null) return null;
+        while (parent.right != node) {
+            node = node.parent;
+            parent = parent.parent;
+            if (parent == null) return null;
+        }
+        return parent;
+    }
 }
