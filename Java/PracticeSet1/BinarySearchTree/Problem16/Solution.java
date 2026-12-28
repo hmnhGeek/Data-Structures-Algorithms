@@ -1,3 +1,6 @@
+// Problem link - https://www.geeksforgeeks.org/problems/count-bst-nodes-that-lie-in-a-given-range/1
+
+
 package PracticeSet1.BinarySearchTree.Problem16;
 
 import java.util.Arrays;
@@ -25,6 +28,9 @@ public class Solution {
     }
 
     public static Integer getCountOfNodesInRange(BinarySearchTree<Integer> bst, int low, int high) {
+        /*
+            Time complexity is O(n) and space complexity is O(log(n)).
+         */
         if (bst.root == null) return null;
         List<Integer> count = Arrays.asList(0);
         solve(bst.root, low, high, count);
