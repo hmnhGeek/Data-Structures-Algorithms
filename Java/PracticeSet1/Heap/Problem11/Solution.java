@@ -1,3 +1,7 @@
+// Problem link - https://www.geeksforgeeks.org/problems/find-smallest-range-containing-elements-from-k-lists/1
+// Solution - https://www.youtube.com/watch?v=0IqFMBatlhU
+
+
 package PracticeSet1.Heap.Problem11;
 
 import java.util.Arrays;
@@ -37,6 +41,9 @@ public class Solution {
     }
 
     public static List<Integer> getSmallestRange(List<List<Integer>> mtx) {
+        /*
+            Time complexity is O(n * log(k)) and space complexity is O(k).
+         */
         MinHeap<Element> pq = new MinHeap<>();
         Integer maxVal = Integer.MIN_VALUE;
         Integer minVal = Integer.MAX_VALUE;
