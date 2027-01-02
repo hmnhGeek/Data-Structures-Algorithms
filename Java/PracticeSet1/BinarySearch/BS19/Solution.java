@@ -1,3 +1,7 @@
+// Problem link - https://www.naukri.com/code360/problems/painter-s-partition-problem_1089557
+// Solution - https://www.youtube.com/watch?v=thUd_WJn6wk&list=PLgUwDviBIf0pMFMWuuvDNMAkoQFi-h0ZF&index=20
+
+
 package PracticeSet1.BinarySearch.BS19;
 
 import java.util.Arrays;
@@ -6,6 +10,9 @@ import java.util.List;
 
 public class Solution {
     public static Integer getPaintersPartition(List<Integer> arr, Integer k) {
+        /*
+            Time complexity is O(n * log(sum - max)) and space complexity is O(1).
+         */
         if (k < 0 || k > arr.size()) return null;
         int low = Collections.max(arr), high = arr.stream().mapToInt(Integer::intValue).sum();
         while (low <= high) {
